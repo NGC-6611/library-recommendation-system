@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* We are keeping the 'earth' names so your App.jsx still works, 
+     but the colors are now Professional Midnight Slate */
+  --color-earth-50: #f8fafc;   /* Slate 50 */
+  --color-earth-100: #f1f5f9;  /* Light UI Background */
+  --color-earth-200: #e2e8f0;  /* Borders / Dividers */
+  --color-earth-300: #94a3b8;  /* Muted Text */
+  --color-earth-400: #64748b;  /* Secondary Text */
+  --color-earth-500: #475569;  /* Dark Slate */
+  --color-earth-600: #334155;  /* Deep Slate */
+  --color-earth-700: #1e293b;  /* Sidebar Dark */
+  --color-earth-800: #0f172a;  /* Main Background Dark */
+  --color-earth-900: #020617;  /* Deepest Midnight */
+
+  /* We are keeping the 'sage' names, but the colors 
+     are now Professional Electric Indigo */
+  --color-sage-400: #818cf8;   /* Indigo 400 */
+  --color-sage-500: #6366f1;   /* Primary Brand Color */
+  --color-sage-600: #4f46e5;   /* Hover State */
+}
+
+/* This line is the "magic" that makes your light/dark toggle work in v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    /* Combined light and dark logic into one block for v4 efficiency */
+    @apply bg-earth-100 text-earth-900 dark:bg-earth-900 dark:text-earth-100;
+    @apply transition-colors duration-500 antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  /* Sophisticated Window Effect - Updated for Midnight palette */
+  .glass-pane {
+    @apply bg-white/70 dark:bg-earth-800/60 backdrop-blur-2xl border border-earth-200/50 dark:border-white/10 shadow-2xl;
+  }
+
+  /* Consolidated Scrollbar Hide Utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Bonus: Custom scrollbar that matches the new Midnight vibe */
+  .custom-scrollbar {
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+      @apply bg-earth-300 dark:bg-earth-700 rounded-full hover:bg-sage-500 transition-colors;
+    }
+  }
+}
